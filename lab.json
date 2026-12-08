@@ -1,26 +1,43 @@
 {
- "updated": "2026-12-08T09:16+00:00",
+ "updated": "2026-12-08T10:00+00:00",
  "as_of": "2026-12-08",
  "data_through": "2026-12-07",
  "totals": {
-  "ideas": 0,
-  "tested": 0,
-  "killed": 0,
+  "ideas": 1,
+  "tested": 1,
+  "killed": 1,
   "killed_before_test": 0,
   "survivors": 0,
   "paper": 0,
   "live": 0,
-  "trials": 0
+  "trials": 1
  },
  "tonight": {
-  "tested": 0,
+  "tested": 1,
   "passed": 0,
-  "killed": 0,
+  "killed": 1,
   "killed_by_analyst_today": 0
  },
- "kill_reasons": [],
- "trials_by_family": {},
- "graveyard": [],
+ "kill_reasons": [
+  {
+   "gate": "oos_sharpe",
+   "label": "Weak on unseen data",
+   "count": 1
+  }
+ ],
+ "trials_by_family": {
+  "trend": 1
+ },
+ "graveyard": [
+  {
+   "id": "H-0001",
+   "title": "SPY above its 200-day average",
+   "family": "trend",
+   "gate": "Weak on unseen data",
+   "detail": "oos_sharpe 0.64 < 0.7",
+   "date": "2026-12-08"
+  }
+ ],
  "survivors": [],
  "regime": "NERVOUS",
  "regime_multiplier": 0.4,
