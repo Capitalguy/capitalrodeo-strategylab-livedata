@@ -1,0 +1,80 @@
+name: Strategy Lab (nightly)
+# Standalone project, not connected to the SPY Barometer (own repos, own token, own subdomain).
+# Runs the research desk from the private repo Capitalguy/capitalrodeo-strategylab-model after the US close
+# and publishes a results-only lab.json here (served at strategylab.capitalrodeo.com).
+# Private state (ledger, strategies, verdicts, paper book, lessons) lives on the lab-state branch of capitalrodeo-strategylab-model.
+# This repo is public, so its Actions logs are public: nothing private is printed here.
+# Morning: read workspace/brief.md on the lab-state branch of capitalrodeo-strategylab-model (private), e.g. in the GitHub app.
+# Approve with "Run workflow" -> action: approve, id: <id from the brief>.
+# After you edit risk.yaml / mandate.json / config.yaml in capitalrodeo-strategylab-model: "Run workflow" -> action: lock.
+# Free mode: no ANTHROPIC_API_KEY secret -> only your own ideas from capitalrodeo-strategylab-model/inbox/ are tested.
+on:
+  schedule:
+    - cron: '30 23 * * 1-5'   # 5:30 PM CST / 6:30 PM CDT, after the US close
+  workflow_dispatch:
+    inputs:
+      action: {description: 'What to run', type: choice, options: [night, approve, deny, lock, retro], default: night}
+      id: {description: 'Approval id from the brief (approve/deny), e.g. start_paper-H-0007', type: string, default: ''}
+      note: {description: 'Optional note for the approval record', type: string, default: ''}
+concurrency: {group: strategy-lab, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DESK_WORKSPACE: ${{ github.workspace }}/state/workspace
+      DESK_DATA: ${{ github.workspace }}/marketdata
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ACTION: ${{ inputs.action || 'night' }}
+      APPROVAL_ID: ${{ inputs.id }}
+      NOTE: ${{ inputs.note }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: Capitalguy/capitalrodeo-strategylab-model, token: '${{ secrets.STRATEGYLAB_MODEL_TOKEN }}', path: engine}
+      - name: Check out private lab state (branch lab-state, created on first run)
+        env: {TOKEN: '${{ secrets.STRATEGYLAB_MODEL_TOKEN }}'}
+        run: |
+          URL="https://x-access-token:${TOKEN}@github.com/Capitalguy/capitalrodeo-strategylab-model.git"
+          if ! git clone -q --depth 1 --branch lab-state "$URL" state; then
+            git init -q state && cd state && git checkout -q --orphan lab-state && git remote add origin "$URL"
+            mkdir -p workspace && echo "Private Strategy Lab state. Written by the lab workflow; do not edit by hand." > README.md
+          fi
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: 'engine/requirements.txt'}
+      - run: pip install -q -r engine/requirements.txt
+      - name: Run
+        working-directory: engine
+        run: |
+          case "$ACTION" in
+            night)   python -m desk fetch > /dev/null && python -m desk night > /dev/null ;;
+            approve) python -m desk approve "$APPROVAL_ID" --note "$NOTE" ;;
+            deny)    python -m desk deny "$APPROVAL_ID" --note "$NOTE" ;;
+            retro)   python -m desk retro > /dev/null ;;
+            lock)    python -m desk lock
+                     cd "$GITHUB_WORKSPACE/engine"
+                     git config user.name "capitalrodeo-bot"; git config user.email "actions@users.noreply.github.com"
+                     git add .desk.lock
+                     git diff --cached --quiet || { git commit -q -m "Re-lock lab settings after edit"; git push -q origin HEAD:main; } ;;
+          esac
+          echo "Done. Brief: capitalrodeo-strategylab-model, branch lab-state, workspace/brief.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save private state
+        if: always()
+        working-directory: state
+        run: |
+          git config user.name "capitalrodeo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "lab $ACTION $(TZ=America/Chicago date '+%Y-%m-%d %H:%M CT')"
+          git push -q origin lab-state
+      - name: Publish results-only lab.json
+        working-directory: engine
+        run: |
+          python -m desk publish "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "capitalrodeo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add lab.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "lab $(TZ=America/Chicago date '+%Y-%m-%d')"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

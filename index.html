@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strategy Lab · CapitalRodeo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:transparent}
+.sl{--bg:#0E1726;--panel:#16223A;--line:#26324A;--fg:#F4EFE6;--mut:#A9B4C7;--gold:#F2C14E;--bull:#5AA9FF;--bear:#FF7A45;--neu:#3A475F;
+ width:1100px;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:18px;padding:36px;box-sizing:border-box;line-height:1.4;position:relative}
+.sl *{box-sizing:border-box}
+.dsp{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+.sl-top{display:flex;justify-content:space-between;align-items:center}
+.sl-brand{letter-spacing:4px;color:var(--gold);font-size:18px}
+.sl-pill{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--neu)}
+.sl-pill.ok{background:var(--bull);color:var(--bg)}
+.sl h1{font-size:44px;margin:10px 0 6px;line-height:1.1}
+.sl-intro{color:var(--mut);font-size:17px;margin:0 0 24px;max-width:820px}
+.sl-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sl-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.sl-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sl-k{font-size:13px;color:var(--mut)}
+.sl-v{font-size:34px;margin-top:4px;font-variant-numeric:tabular-nums}
+.sl-n{font-size:13px;color:var(--mut);margin-top:2px}
+.sl-h{font-size:22px;margin:0 0 4px}
+.sl-sub{font-size:14px;color:var(--mut);margin:0 0 14px}
+.sl-bar{display:grid;grid-template-columns:190px 1fr 36px;align-items:center;gap:10px;padding:5px 0;border-radius:6px}
+.sl-bar:hover{background:rgba(255,255,255,.03)}
+.sl-bl{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-track{height:12px;background:var(--bg);border-radius:4px;overflow:hidden}
+.sl-fill{height:100%;background:var(--bear);border-radius:0 4px 4px 0}
+.sl-bn{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.sl-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sl-kv div{background:var(--bg);border-radius:12px;padding:12px}
+.sl-kv b{display:block;font-size:22px;margin-top:2px;font-family:"Space Grotesk",Inter,sans-serif}
+.sl-row{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:14px}
+table.sl-t{width:100%;border-collapse:collapse;font-size:14px}
+.sl-t th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 8px;border-bottom:1px solid var(--line)}
+.sl-t td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sl-t tr:last-child td{border-bottom:none}
+.sl-t td.num{font-variant-numeric:tabular-nums;text-align:right}
+.sl-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--neu);white-space:nowrap}
+.sl-tag.dead{background:rgba(255,122,69,.18);color:#FFB08F}
+.sl-tag.alive{background:rgba(90,169,255,.18);color:#A9D1FF}
+.sl-empty{color:var(--mut);font-size:15px;padding:18px 0}
+.sl-chart{position:relative;height:170px}
+.sl-chart svg{width:100%;height:100%;overflow:visible}
+.sl-tip{position:absolute;pointer-events:none;background:#0B1220;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;white-space:nowrap;display:none;z-index:3}
+.sl-gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sl-gates div{background:var(--bg);border-radius:12px;padding:12px;font-size:14px}
+.sl-gates b{display:block;font-size:18px;font-family:"Space Grotesk",Inter,sans-serif;color:var(--gold)}
+.sl-foot{font-size:13px;color:#8A97AD;margin-top:22px;display:flex;justify-content:space-between;gap:20px}
+</style></head><body>
+<div id="sl-fit"><div class="sl" id="sl">
+<div class="sl-top"><div class="sl-brand dsp">CAPITALRODEO</div><span class="sl-pill" id="sl-status">Loading…</span></div>
+<h1 class="dsp">Strategy Lab</h1>
+<p class="sl-intro">Every night a research desk of AI agents brings in trading ideas, and a referee written in plain code tries to kill them: unseen data, real costs, luck checks, no peeking at the future. Most ideas die. That is the point. Here is the scoreboard, including the graveyard.</p>
+
+<div class="sl-g4">
+ <div class="sl-card"><div class="sl-k">Ideas tested</div><div class="sl-v dsp" id="t-tested">—</div><div class="sl-n" id="t-ideas"></div></div>
+ <div class="sl-card"><div class="sl-k">Killed</div><div class="sl-v dsp" id="t-killed">—</div><div class="sl-n" id="t-killrate"></div></div>
+ <div class="sl-card"><div class="sl-k">Survivors</div><div class="sl-v dsp" id="t-surv">—</div><div class="sl-n" id="t-paper"></div></div>
+ <div class="sl-card"><div class="sl-k">Trials counted</div><div class="sl-v dsp" id="t-trials">—</div><div class="sl-n">every attempt raises the bar</div></div>
+</div>
+
+<div class="sl-g2">
+ <div class="sl-card"><h2 class="sl-h dsp">Why ideas die</h2><p class="sl-sub">First gate each killed idea failed, all time</p><div id="kills"></div></div>
+ <div class="sl-card"><h2 class="sl-h dsp">Last night</h2><p class="sl-sub" id="ln-sub">Research, then the referee</p>
+  <div class="sl-kv"><div><span class="sl-k">Tested</span><b id="ln-t">—</b></div><div><span class="sl-k">Passed</span><b id="ln-p">—</b></div><div><span class="sl-k">Killed</span><b id="ln-k">—</b></div></div>
+  <div class="sl-row"><span>Market regime</span><span id="ln-reg">—</span></div>
+  <div class="sl-row"><span>Paper book</span><span id="ln-book">—</span></div>
+  <div class="sl-row"><span>Data through</span><span id="ln-data">—</span></div>
+ </div>
+</div>
+
+<div class="sl-card" style="margin-top:18px"><h2 class="sl-h dsp">The graveyard</h2><p class="sl-sub">Most recent ideas killed, and what killed them</p>
+ <table class="sl-t"><thead><tr><th>Date</th><th>Idea</th><th>Family</th><th>Cause of death</th></tr></thead><tbody id="grave"></tbody></table>
+ <div class="sl-empty" id="grave-empty" style="display:none">No ideas tested yet. The first night runs after the US close.</div>
+</div>
+
+<div class="sl-g2">
+ <div class="sl-card"><h2 class="sl-h dsp">Survivors</h2><p class="sl-sub">Passed every gate. Rules stay private; results don't.</p>
+  <table class="sl-t"><thead><tr><th>Strategy</th><th>Stage</th><th style="text-align:right">Sharpe</th><th style="text-align:right">t-stat</th><th style="text-align:right">Max DD</th></tr></thead><tbody id="surv"></tbody></table>
+  <div class="sl-empty" id="surv-empty" style="display:none">None yet. A lab where nothing survives is a lab that works.</div>
+ </div>
+ <div class="sl-card"><h2 class="sl-h dsp">Paper book</h2><p class="sl-sub">Simulated money only, indexed to 100</p>
+  <div class="sl-chart" id="pb"><svg id="pb-svg" role="img" aria-label="Paper book value over time"></svg><div class="sl-tip" id="pb-tip"></div></div>
+  <div class="sl-empty" id="pb-empty" style="display:none">Starts when the first survivor is approved for paper trading.</div>
+ </div>
+</div>
+
+<div class="sl-card" style="margin-top:18px"><h2 class="sl-h dsp">The gates</h2><p class="sl-sub">An idea must clear all of them on data it was never fitted on, after trading costs</p>
+ <div class="sl-gates" id="gates"></div>
+</div>
+
+<div class="sl-foot"><span>Research by AI agents, verdicts by code · capitalrodeo.com · Data: Yahoo Finance</span><span>Educational only. Not financial advice. Past results do not predict future returns.</span></div>
+</div></div>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var inFrame=window.self!==window.top;
+ function fit(){var f=$('sl-fit'),w=$('sl');if(inFrame){document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden'}
+  w.style.transform='none';var W=1100,H=w.offsetHeight,vw=document.documentElement.clientWidth||window.innerWidth;
+  var s=vw/W;if(!(s>0))s=1;
+  w.style.transformOrigin='top left';w.style.transform='scale('+s+')';f.style.width=(W*s)+'px';f.style.height=(H*s)+'px';f.style.margin='0 auto';f.style.overflow='hidden'}
+ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+ function pct(x){return x==null?'—':(x*100).toFixed(1)+'%'}
+ function num(x,d){return x==null?'—':Number(x).toFixed(d)}
+ var REG={CALM:'Calm',RANGING:'Ranging',NERVOUS:'Nervous',FREE_FALL:'Free fall'};
+
+ function render(D){
+  var T=D.totals;
+  $('t-tested').textContent=T.tested; $('t-ideas').textContent=T.ideas+' ideas in, '+T.killed_before_test+' cut before testing';
+  $('t-killed').textContent=T.killed; $('t-killrate').textContent=T.ideas?Math.round(T.killed/T.ideas*100)+'% of all ideas':'';
+  $('t-surv').textContent=T.survivors; $('t-paper').textContent=T.paper+' on paper · '+T.live+' live';
+  $('t-trials').textContent=T.trials;
+  var ok=D.routines_ok; $('sl-status').textContent=ok===false?'Ran with issues':'Updated '+(D.as_of||'—'); if(ok!==false)$('sl-status').className='sl-pill ok';
+
+  var K=$('kills'); K.innerHTML=''; var mx=Math.max.apply(null,[1].concat(D.kill_reasons.map(function(k){return k.count})));
+  if(!D.kill_reasons.length)K.appendChild(el('div','sl-empty','Nothing killed yet.'));
+  D.kill_reasons.forEach(function(k){var r=el('div','sl-bar');r.title=k.label+': '+k.count+' idea'+(k.count==1?'':'s');
+   r.appendChild(el('div','sl-bl',k.label));var tr=el('div','sl-track'),fl=el('div','sl-fill');fl.style.width=(k.count/mx*100)+'%';tr.appendChild(fl);r.appendChild(tr);
+   r.appendChild(el('div','sl-bn',k.count));K.appendChild(r)});
+
+  var N=D.tonight||{}; $('ln-t').textContent=N.tested==null?'—':N.tested; $('ln-p').textContent=N.passed==null?'—':N.passed;
+  $('ln-k').textContent=N.killed==null?'—':(N.killed+(N.killed_by_analyst_today||0));
+  $('ln-sub').textContent=(N.killed_by_analyst_today||0)+' cut by the analyst before testing';
+  $('ln-reg').textContent=D.regime?(REG[D.regime]||D.regime)+' · size ×'+D.regime_multiplier:'—';
+  var P=D.paper||{}; $('ln-book').textContent=P.halted?'Halted by the kill switch':(P.curve&&P.curve.length?'Drawdown '+pct(P.drawdown):'Not started');
+  $('ln-data').textContent=D.data_through||'—';
+
+  var G=$('grave'); G.innerHTML=''; $('grave-empty').style.display=D.graveyard.length?'none':'block';
+  D.graveyard.slice(0,12).forEach(function(g){var tr=el('tr');tr.appendChild(el('td',null,g.date));
+   var td=el('td',null,g.title);tr.appendChild(td);tr.appendChild(el('td',null,g.family));
+   var c=el('td'),t=el('span','sl-tag dead',g.gate);t.title=g.detail;c.appendChild(t);tr.appendChild(c);G.appendChild(tr)});
+
+  var S=$('surv'); S.innerHTML=''; $('surv-empty').style.display=D.survivors.length?'none':'block';
+  D.survivors.forEach(function(s){var tr=el('tr');tr.appendChild(el('td',null,s.id+' · '+s.family));
+   var c=el('td');c.appendChild(el('span','sl-tag alive',s.state==='PAPER'?'Paper':s.state==='LIVE'?'Live':'Passed'));tr.appendChild(c);
+   tr.appendChild(el('td','num',num(s.sharpe,2)));tr.appendChild(el('td','num',num(s.t_stat,1)));tr.appendChild(el('td','num',pct(s.max_dd)));S.appendChild(tr)});
+
+  line(P.curve||[]);
+
+  var GT=$('gates'); GT.innerHTML=''; var g=D.gates;
+  [['Sharpe on unseen data','≥ '+g.oos_sharpe],['t-statistic, after costs','≥ '+g.t_stat],['Deflated Sharpe (luck check)','≥ '+g.dsr],
+   ['Max drawdown','≤ '+Math.round(g.max_dd*100)+'%'],['Trades','≥ '+g.min_trades],['Unseen years','≥ '+g.min_oos_years]].forEach(function(x){
+   var d=el('div');d.appendChild(el('b',null,x[1]));d.appendChild(document.createTextNode(x[0]));GT.appendChild(d)});
+  fit();
+ }
+
+ function line(c){var svg=$('pb-svg'),tip=$('pb-tip');svg.innerHTML='';
+  if(c.length<2){$('pb').style.display='none';$('pb-empty').style.display='block';return}
+  $('pb').style.display='block';$('pb-empty').style.display='none';
+  var W=440,H=170,pl=40,pr=8,pt=8,pb=22,vals=c.map(function(p){return p.value});
+  var lo=Math.min.apply(null,vals.concat([100])),hi=Math.max.apply(null,vals.concat([100]));var pad=(hi-lo)*0.1||1;lo-=pad;hi+=pad;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);var NS='http://www.w3.org/2000/svg';
+  function X(i){return pl+(W-pl-pr)*i/(c.length-1)} function Y(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo))}
+  function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+  mk('line',{x1:pl,x2:W-pr,y1:Y(100),y2:Y(100),stroke:'#33415C','stroke-dasharray':'3 4'});
+  [lo+pad,hi-pad].forEach(function(v){var t=mk('text',{x:pl-6,y:Y(v)+4,'text-anchor':'end',fill:'#A9B4C7','font-size':11});t.textContent=v.toFixed(1)});
+  var a=mk('text',{x:pl,y:H-4,fill:'#A9B4C7','font-size':11});a.textContent=c[0].date;
+  var b=mk('text',{x:W-pr,y:H-4,'text-anchor':'end',fill:'#A9B4C7','font-size':11});b.textContent=c[c.length-1].date;
+  mk('path',{d:c.map(function(p,i){return(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.value).toFixed(1)}).join(' '),fill:'none',stroke:'#5AA9FF','stroke-width':2,'stroke-linejoin':'round'});
+  var cross=mk('line',{y1:pt,y2:H-pb,stroke:'#A9B4C7','stroke-width':1,visibility:'hidden'}),dot=mk('circle',{r:4,fill:'#5AA9FF',stroke:'#16223A','stroke-width':2,visibility:'hidden'});
+  var hit=mk('rect',{x:pl,y:0,width:W-pl-pr,height:H,fill:'transparent'});
+  hit.addEventListener('mousemove',function(e){var r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
+   var i=Math.max(0,Math.min(c.length-1,Math.round((x-pl)/(W-pl-pr)*(c.length-1))));
+   cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('visibility','visible');
+   dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(c[i].value));dot.setAttribute('visibility','visible');
+   tip.textContent=c[i].date+' · '+c[i].value.toFixed(2);tip.style.display='block';
+   tip.style.left=Math.min(X(i)/W*r.width+10,r.width-140)+'px';tip.style.top='4px'});
+  hit.addEventListener('mouseleave',function(){cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');tip.style.display='none'});
+ }
+
+ function load(){fetch('lab.json?t='+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){$('sl-status').textContent='No data yet'})}
+ window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ fit();load();setInterval(load,15*60*1000);
+})();
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+{
+ "updated": "2026-12-07T19:30+00:00",
+ "as_of": null,
+ "data_through": null,
+ "totals": {
+  "ideas": 0,
+  "tested": 0,
+  "killed": 0,
+  "killed_before_test": 0,
+  "survivors": 0,
+  "paper": 0,
+  "live": 0,
+  "trials": 0
+ },
+ "tonight": {
+  "tested": null,
+  "passed": null,
+  "killed": null,
+  "killed_by_analyst_today": null
+ },
+ "kill_reasons": [],
+ "trials_by_family": {},
+ "graveyard": [],
+ "survivors": [],
+ "regime": null,
+ "regime_multiplier": null,
+ "paper": {
+  "curve": [],
+  "drawdown": null,
+  "halted": false
+ },
+ "gates": {
+  "oos_sharpe": 0.7,
+  "t_stat": 3.0,
+  "dsr": 0.95,
+  "max_dd": 0.12,
+  "min_trades": 100,
+  "min_oos_years": 8
+ },
+ "routines_ok": null
+}
