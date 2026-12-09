@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Submit an idea · Strategy Lab · CapitalRodeo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1726;--panel:#16223A;--line:#26324A;--fg:#F4EFE6;--mut:#A9B4C7;--gold:#F2C14E;--bull:#5AA9FF;--bear:#FF7A45;--neu:#3A475F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
+.dsp{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+.brand{letter-spacing:4px;color:var(--gold);font-size:16px}
+h1{font-size:36px;margin:8px 0 4px}
+.intro{color:var(--mut);margin:0 0 22px;max-width:760px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.card h2{font-size:19px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:15px}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--bull);outline-offset:0;border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.cond{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.cond-top{display:flex;gap:8px;align-items:center}
+.cond-top select{flex:1}
+.cond .row3,.cond .row2{margin-top:8px}
+.cond label{margin-top:6px}
+.x{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;width:36px;height:38px;cursor:pointer;font-size:18px;flex:none}
+.x:hover{color:var(--bear);border-color:var(--bear)}
+.add{background:transparent;border:1px dashed var(--line);color:var(--fg);border-radius:10px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px;width:100%}
+.add:hover{border-color:var(--bull);color:var(--bull)}
+.add:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.signal{background:var(--bg);border-radius:12px;padding:12px;font-size:15px}
+.meter{display:flex;gap:6px;margin:6px 0 2px}
+.meter span{flex:1;height:8px;border-radius:4px;background:var(--bg)}
+.meter span.on{background:var(--gold)}
+.meter.over span.on{background:var(--bear)}
+ul.checks{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+ul.checks li{padding:3px 0}
+ul.checks li.bad{color:#FFB08F}
+ul.checks li.good{color:#A9D1FF}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.btn.primary{background:var(--gold);color:var(--bg)}
+.btn.primary[aria-disabled=true]{opacity:.35;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+pre{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;line-height:1.4;overflow:auto;max-height:340px;margin:10px 0 0;white-space:pre}
+details summary{cursor:pointer;color:var(--mut);font-size:14px}
+.steps{font-size:14px;color:var(--mut);margin:10px 0 0;padding-left:18px}
+.steps li{margin:3px 0}
+.foot{font-size:13px;color:#8A97AD;margin-top:10px}
+</style></head><body>
+<div class="wrap">
+ <div class="brand dsp">CAPITALRODEO · STRATEGY LAB</div>
+ <h1 class="dsp">Submit an idea</h1>
+ <p class="intro">Build a trading rule from blocks. The page writes the strategy file; one click opens GitHub with it filled in, you press <b>Commit changes</b>, and the next nightly run puts it in front of the referee.</p>
+
+ <div class="grid">
+  <div>
+   <div class="card"><h2 class="dsp">1 · The idea</h2><p class="sub">The referee wants a reason, not just a pattern.</p>
+    <label for="title">Title (shown on the public page)</label><input id="title" maxlength="80" placeholder="e.g. Stocks or shelter">
+    <label for="family">Family</label><select id="family"></select>
+    <label for="effect">Effect: what do you expect to happen?</label><textarea id="effect" placeholder="e.g. When stocks beat bonds over 3 months, they keep beating them next month"></textarea>
+    <label for="why">Why should it work? (economic reason, 8+ words)</label><textarea id="why" placeholder="e.g. Investor fear and greed shift money between stocks and bonds slowly, over months"></textarea>
+   </div>
+
+   <div class="card"><h2 class="dsp">2 · What to trade</h2><p class="sub">Long or cash only. Decisions at the close, trades at the next open.</p>
+    <div class="row3">
+     <div><label for="trade">Buy</label><select id="trade"></select></div>
+     <div><label for="otherwise">Otherwise hold</label><select id="otherwise"></select></div>
+     <div><label for="rebalance">Check the rule</label><select id="rebalance"><option value="daily">Every day</option><option value="monthly">Monthly (1st day)</option></select></div>
+    </div>
+   </div>
+
+   <div class="card"><h2 class="dsp">3 · Buy when…</h2><p class="sub">All conditions must be true (up to 3).</p>
+    <div id="entry"></div><button class="add" id="add-entry" type="button">+ Add a buy condition</button>
+   </div>
+
+   <div class="card"><h2 class="dsp">4 · Sell when… (optional)</h2><p class="sub">Leave empty to sell as soon as the buy conditions stop being true. Add a condition for "buy the dip, sell the bounce" rules.</p>
+    <div id="exit"></div><button class="add" id="add-exit" type="button">+ Add a sell condition</button>
+   </div>
+
+   <div class="card"><h2 class="dsp">5 · Trading costs</h2><p class="sub">Per trade, in basis points (1 bp = 0.01%). Keep them honest.</p>
+    <div class="row2"><div><label for="fee">Fee (bp)</label><input id="fee" type="number" step="0.5" min="0" value="1"></div>
+    <div><label for="slip">Slippage (bp)</label><input id="slip" type="number" step="0.5" min="0" value="2"></div></div>
+   </div>
+  </div>
+
+  <div>
+   <div class="card"><h2 class="dsp">Your rule</h2>
+    <div class="signal" id="signal">Add a buy condition to see your rule in plain words.</div>
+    <label>Settings used (numbers you picked; max 3)</label>
+    <div class="meter" id="meter"><span></span><span></span><span></span></div>
+    <div class="hint" id="meter-text"></div>
+    <ul class="checks" id="checks"></ul>
+    <a class="btn primary" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Send to the lab (opens GitHub)</a>
+    <button class="btn ghost" id="copy" type="button">Copy the file</button>
+    <ol class="steps">
+     <li>GitHub opens with the file filled in (you must be logged in as Capitalguy).</li>
+     <li>Press <b>Commit changes</b>, then <b>Commit changes</b> again.</li>
+     <li>The next run tests it, or start one now: Actions → Strategy Lab → Run workflow.</li>
+    </ol>
+    <details><summary>Show the file</summary><pre id="code"></pre></details>
+    <p class="foot">Every submission counts as an attempt, and attempts raise the bar for luck. Changing a number and resubmitting is a new attempt, on purpose.</p>
+   </div>
+  </div>
+ </div>
+</div>
+<script src="builder.js"></script>
+<script>
+(function(){
+ var B = window.LabBuilder, $ = function(id){return document.getElementById(id)};
+ var REPO = "https://github.com/Capitalguy/capitalrodeo-strategylab-model/new/main/inbox";
+ var FAMILY_LABELS = {trend:"Trend", carry:"Carry / income", value:"Value", mean_reversion:"Mean reversion (buy the dip)", seasonal:"Seasonal / calendar", volatility:"Volatility", cross_asset:"Cross-asset switch", flow:"Flow / volume", other:"Other"};
+ var ETF_NAMES = {SPY:"SPY · US large", QQQ:"QQQ · Nasdaq", IWM:"IWM · US small", EFA:"EFA · Developed", EEM:"EEM · Emerging", TLT:"TLT · Long bonds", IEF:"IEF · Mid bonds", GLD:"GLD · Gold", DBC:"DBC · Commod.", UUP:"UUP · Dollar"};
+ var DIR_WORDS = {above:"above", below:"below", rising:"rising", falling:"falling"};
+ var state = {entry: [], exit: []};
+
+ function opt(sel, value, text){var o=document.createElement("option");o.value=value;o.textContent=text;sel.appendChild(o);return o}
+ B.FAMILIES.forEach(function(f){opt($("family"), f, FAMILY_LABELS[f]||f)});
+ B.ETFS.forEach(function(e){opt($("trade"), e, ETF_NAMES[e])});
+ opt($("otherwise"), "", "Cash");
+ B.ETFS.forEach(function(e){opt($("otherwise"), e, ETF_NAMES[e])});
+
+ function newCond(){return {type:"ma", etf:"SPY", other:"TLT", dir:"above", values:[200]}}
+
+ function renderList(which){
+  var box=$(which); box.innerHTML="";
+  state[which].forEach(function(c, idx){
+   var T=B.TYPES[c.type], d=document.createElement("div"); d.className="cond";
+   var top=document.createElement("div"); top.className="cond-top";
+   var sel=document.createElement("select"); sel.setAttribute("aria-label","Condition type");
+   Object.keys(B.TYPES).forEach(function(k){opt(sel,k,B.TYPES[k].label)}); sel.value=c.type;
+   sel.onchange=function(){c.type=sel.value;var t=B.TYPES[c.type];c.values=t.params.map(function(p){return p[2]});c.dir=t.dirs[0]||"";renderList(which);update()};
+   var x=document.createElement("button"); x.type="button"; x.className="x"; x.textContent="×"; x.title="Remove";
+   x.onclick=function(){state[which].splice(idx,1);renderList(which);update()};
+   top.appendChild(sel); top.appendChild(x); d.appendChild(top);
+   var fields=[];
+   if(!T.noEtf) fields.push(["ETF", function(){var s=document.createElement("select");B.ETFS.forEach(function(e){opt(s,e,e)});s.value=c.etf;s.onchange=function(){c.etf=s.value;update()};return s}]);
+   if(T.dirs.length) fields.push(["is", function(){var s=document.createElement("select");T.dirs.forEach(function(v){opt(s,v,DIR_WORDS[v])});s.value=c.dir;s.onchange=function(){c.dir=s.value;update()};return s}]);
+   if(T.other) fields.push(["than ETF", function(){var s=document.createElement("select");B.ETFS.forEach(function(e){opt(s,e,e)});s.value=c.other;s.onchange=function(){c.other=s.value;update()};return s}]);
+   T.params.forEach(function(p,i){fields.push([p[1]==="%"?"Level (%)":p[1]==="level"?"Level":"Days", function(){var n=document.createElement("input");n.type="number";n.min=p[3];n.max=p[4];n.step=p[1]==="days"?1:"any";n.value=c.values[i];n.oninput=function(){c.values[i]=n.value===""?NaN:Number(n.value);update()};return n}])});
+   if(fields.length){var g=document.createElement("div");g.className=fields.length>=3?"row3":"row2";
+    fields.forEach(function(f){var w=document.createElement("div"),l=document.createElement("label");l.textContent=f[0];w.appendChild(l);w.appendChild(f[1]());g.appendChild(w)});d.appendChild(g)}
+   box.appendChild(d);
+  });
+  $("add-entry").disabled=state.entry.length>=3; $("add-exit").disabled=state.exit.length>=2;
+ }
+
+ function cfg(){return {title:$("title").value, family:$("family").value, effect:$("effect").value, why:$("why").value,
+  trade:$("trade").value, otherwise:$("otherwise").value||null, rebalance:$("rebalance").value,
+  entry:state.entry.map(function(c){return JSON.parse(JSON.stringify(c))}), exit:state.exit.map(function(c){return JSON.parse(JSON.stringify(c))}),
+  fee_bps:Number($("fee").value), slip_bps:Number($("slip").value)}}
+
+ var lastFile=null;
+ function update(){
+  var c=cfg(), v=B.validate(c);
+  $("signal").textContent=c.entry.length?B.signalText(c):"Add a buy condition to see your rule in plain words.";
+  var spans=$("meter").children; for(var i=0;i<3;i++) spans[i].className=i<Math.min(v.settings,3)?"on":"";
+  $("meter").className="meter"+(v.settings>3?" over":"");
+  $("meter-text").textContent=v.settings+" of 3"+(v.settings>3?": too many":"");
+  var ul=$("checks"); ul.innerHTML="";
+  if(v.ok){var li=document.createElement("li");li.className="good";li.textContent="✓ Ready for the referee";ul.appendChild(li)}
+  v.problems.forEach(function(p){var li=document.createElement("li");li.className="bad";li.textContent="• "+p;ul.appendChild(li)});
+  var send=$("send");
+  if(v.ok){
+   var today=new Date().toISOString().slice(0,10).replace(/-/g,"");
+   lastFile={name:B.slug(c.title)+"-"+today+".py", code:B.generate(c)};
+   $("code").textContent=lastFile.code;
+   send.href=REPO+"?filename="+encodeURIComponent(lastFile.name)+"&value="+encodeURIComponent(lastFile.code);
+   send.setAttribute("aria-disabled","false");
+  } else {
+   lastFile=null; $("code").textContent="(fix the points above to see the file)";
+   send.href="#"; send.setAttribute("aria-disabled","true");
+  }
+ }
+
+ $("add-entry").onclick=function(){state.entry.push(newCond());renderList("entry");update()};
+ $("add-exit").onclick=function(){var c=newCond();c.type="rsi";c.dir="above";c.values=[2,70];state.exit.push(c);renderList("exit");update()};
+ ["title","family","effect","why","trade","otherwise","rebalance","fee","slip"].forEach(function(id){$(id).addEventListener("input",update);$(id).addEventListener("change",update)});
+ $("copy").onclick=function(){if(!lastFile)return;navigator.clipboard.writeText(lastFile.code).then(function(){$("copy").textContent="Copied ✓";setTimeout(function(){$("copy").textContent="Copy the file"},1500)})};
+ state.entry.push(newCond()); renderList("entry"); renderList("exit"); update();
+})();
+</script>
+</body></html>
