@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:48+00:00",
+ "updated": "2026-12-09T13:05+00:00",
  "as_of": "2026-12-09",
  "data_through": "2026-12-08",
  "totals": {
@@ -77,7 +77,213 @@
   "dsr": 0.95,
   "max_dd": 0.12,
   "min_trades": 100,
-  "min_oos_years": 8
+  "min_oos_years": 8,
+  "min_history_years": 12
  },
+ "ideas": [
+  {
+   "id": "H-0003",
+   "title": "Stocks or Shelter",
+   "family": "trend",
+   "state": "KILL",
+   "date": "2026-12-09",
+   "tested": true,
+   "sharpe": 0.591,
+   "t_stat": 2.6679,
+   "dsr": 0.9637,
+   "max_dd": 0.2271,
+   "trades": 124,
+   "years": 20.381,
+   "history_years": 23.9,
+   "history_start": "2002-08-06",
+   "oos_start": "2006-02-11",
+   "oos_end": "2026-06-30",
+   "ann_ret": 0.0475,
+   "tests": [
+    {
+     "key": "lookahead",
+     "name": "No peeking",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "history",
+     "name": "Enough history",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "trades",
+     "name": "Enough trades",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "oos_sharpe",
+     "name": "Strong enough",
+     "passed": false,
+     "checked": true
+    },
+    {
+     "key": "t_stat",
+     "name": "Not luck",
+     "passed": false,
+     "checked": true
+    },
+    {
+     "key": "dsr",
+     "name": "Not luck after many tries",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "max_dd",
+     "name": "Survivable drops",
+     "passed": false,
+     "checked": true
+    }
+   ],
+   "passed_count": 4,
+   "reason": "Too weak, could be luck, drops too deep"
+  },
+  {
+   "id": "H-0002",
+   "title": "RSI Strategy",
+   "family": "trend",
+   "state": "KILL",
+   "date": "2026-12-09",
+   "tested": true,
+   "sharpe": 0.6403,
+   "t_stat": 2.8907,
+   "dsr": 0.9903,
+   "max_dd": 0.2038,
+   "trades": 926,
+   "years": 20.381,
+   "history_years": 23.9,
+   "history_start": "2002-08-06",
+   "oos_start": "2006-02-11",
+   "oos_end": "2026-06-30",
+   "ann_ret": 0.0518,
+   "tests": [
+    {
+     "key": "lookahead",
+     "name": "No peeking",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "history",
+     "name": "Enough history",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "trades",
+     "name": "Enough trades",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "oos_sharpe",
+     "name": "Strong enough",
+     "passed": false,
+     "checked": true
+    },
+    {
+     "key": "t_stat",
+     "name": "Not luck",
+     "passed": false,
+     "checked": true
+    },
+    {
+     "key": "dsr",
+     "name": "Not luck after many tries",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "max_dd",
+     "name": "Survivable drops",
+     "passed": false,
+     "checked": true
+    }
+   ],
+   "passed_count": 4,
+   "reason": "Too weak, could be luck, drops too deep"
+  },
+  {
+   "id": "H-0001",
+   "title": "SPY above its 200-day average",
+   "family": "trend",
+   "state": "KILL",
+   "date": "2026-12-08",
+   "tested": true,
+   "sharpe": 0.636,
+   "t_stat": 3.4757,
+   "dsr": 0.9997,
+   "max_dd": 0.1949,
+   "trades": 195,
+   "years": 29.869,
+   "history_years": 33.4,
+   "history_start": "1993-02-04",
+   "oos_start": "1996-08-16",
+   "oos_end": "2026-06-30",
+   "ann_ret": 0.0484,
+   "tests": [
+    {
+     "key": "lookahead",
+     "name": "No peeking",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "history",
+     "name": "Enough history",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "trades",
+     "name": "Enough trades",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "oos_sharpe",
+     "name": "Strong enough",
+     "passed": false,
+     "checked": true
+    },
+    {
+     "key": "t_stat",
+     "name": "Not luck",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "dsr",
+     "name": "Not luck after many tries",
+     "passed": true,
+     "checked": true
+    },
+    {
+     "key": "max_dd",
+     "name": "Survivable drops",
+     "passed": false,
+     "checked": true
+    }
+   ],
+   "passed_count": 5,
+   "reason": "Too weak, drops too deep"
+  }
+ ],
+ "regime_detail": {
+  "vol20": 0.265,
+  "vol_median": 0.1225,
+  "above_ma200": false,
+  "ret20": -0.0376
+ },
+ "holdout_start": "2026-07-01",
+ "warmup_years": 3.5,
  "routines_ok": true
 }
