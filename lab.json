@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T10:00+00:00",
- "as_of": "2026-12-08",
- "data_through": "2026-12-07",
+ "updated": "2026-12-09T00:27+00:00",
+ "as_of": "2026-12-09",
+ "data_through": "2026-12-08",
  "totals": {
   "ideas": 1,
   "tested": 1,
@@ -13,9 +13,9 @@
   "trials": 1
  },
  "tonight": {
-  "tested": 1,
+  "tested": 0,
   "passed": 0,
-  "killed": 1,
+  "killed": 0,
   "killed_by_analyst_today": 0
  },
  "kill_reasons": [
@@ -45,6 +45,10 @@
   "curve": [
    {
     "date": "2026-12-07",
+    "value": 100.0
+   },
+   {
+    "date": "2026-12-08",
     "value": 100.0
    }
   ],
