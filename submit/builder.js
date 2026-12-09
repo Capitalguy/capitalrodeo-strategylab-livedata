@@ -82,7 +82,7 @@
     if (cfg.otherwise) u.push(cfg.otherwise);
     cfg.entry.concat(cfg.exit || []).forEach(function (c) {
       if (c.type === "calm") u.push("SPY"); else u.push(c.etf);
-      if (c.other) u.push(c.other);
+      if (TYPES[c.type].other && c.other) u.push(c.other);   // only blocks that compare two ETFs
     });
     return u.filter(function (x, i) { return u.indexOf(x) === i; });
   }
