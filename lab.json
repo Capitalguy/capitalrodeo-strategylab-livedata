@@ -1,34 +1,50 @@
 {
- "updated": "2026-12-09T00:27+00:00",
+ "updated": "2026-12-09T12:48+00:00",
  "as_of": "2026-12-09",
  "data_through": "2026-12-08",
  "totals": {
-  "ideas": 1,
-  "tested": 1,
-  "killed": 1,
+  "ideas": 3,
+  "tested": 3,
+  "killed": 3,
   "killed_before_test": 0,
   "survivors": 0,
   "paper": 0,
   "live": 0,
-  "trials": 1
+  "trials": 3
  },
  "tonight": {
-  "tested": 0,
+  "tested": 2,
   "passed": 0,
-  "killed": 0,
+  "killed": 2,
   "killed_by_analyst_today": 0
  },
  "kill_reasons": [
   {
    "gate": "oos_sharpe",
    "label": "Weak on unseen data",
-   "count": 1
+   "count": 3
   }
  ],
  "trials_by_family": {
-  "trend": 1
+  "trend": 3
  },
  "graveyard": [
+  {
+   "id": "H-0002",
+   "title": "RSI Strategy",
+   "family": "trend",
+   "gate": "Weak on unseen data",
+   "detail": "oos_sharpe 0.64 < 0.7",
+   "date": "2026-12-09"
+  },
+  {
+   "id": "H-0003",
+   "title": "Stocks or Shelter",
+   "family": "trend",
+   "gate": "Weak on unseen data",
+   "detail": "oos_sharpe 0.59 < 0.7",
+   "date": "2026-12-09"
+  },
   {
    "id": "H-0001",
    "title": "SPY above its 200-day average",
