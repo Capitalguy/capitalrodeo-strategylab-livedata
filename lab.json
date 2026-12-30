@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T00:00+00:00",
+ "updated": "2026-12-30T23:59+00:00",
  "as_of": "2026-12-30",
- "data_through": "2026-12-29",
+ "data_through": "2026-12-30",
  "totals": {
   "ideas": 3,
   "tested": 3,
@@ -121,6 +121,10 @@
    },
    {
     "date": "2026-12-29",
+    "value": 100.0
+   },
+   {
+    "date": "2026-12-30",
     "value": 100.0
    }
   ],
@@ -334,10 +338,10 @@
   }
  ],
  "regime_detail": {
-  "vol20": 0.205,
-  "vol_median": 0.1264,
-  "above_ma200": true,
-  "ret20": 0.0078
+  "vol20": 0.2054,
+  "vol_median": 0.1276,
+  "above_ma200": false,
+  "ret20": -0.0096
  },
  "holdout_start": "2026-07-01",
  "warmup_years": 3.5,
